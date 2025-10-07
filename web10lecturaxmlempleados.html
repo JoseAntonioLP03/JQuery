@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web 10</title>
+    <!-- CSS -->
+    <style>
+
+    </style>
+
+</head>
+<body>
+    <!-- Contenido -->
+    <h1>XML Empleados</h1>
+    <button id="botonleer">Leer XML Empleados</button>
+    <ul id="listaempleados"></ul>
+
+    <!-- SCRIPTS -->
+    <script src="js/jquery-3.7.1.js"></script>
+    <script>
+        $(document).ready(function(){
+            $("#botonleer").click(function(){{
+                console.log("Antes del servicio")
+                $.get("documents/empleados.xml",function(data){
+                    console.log("Leyendo Servicio");
+                    var html = "";
+                    //Buscamos la etiqueta <APELLIDO> (RESPETA MAYUS Y MINUS)
+                        $(data).find("APELLIDO").each(function(){
+                            //El contenido ya es accesible a partir de aqui
+                            var apellido = $(this).text();
+                            html += "<li>" + apellido + "</li>"
+                        })
+                        $("#listaempleados").html(html);
+                })
+
+                console.log("Después del servicio")
+            }})
+        })
+    </script> 
+</body>
+</html> 

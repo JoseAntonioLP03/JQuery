@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web 22</title>
+    <!-- CSS -->
+    <style>
+        img{
+            height: 150px;
+            width: 200px;
+        }
+    </style>
+
+</head>
+<body>
+    <!-- Contenido -->
+    <h1>Búsqueda Documento JSON</h1>
+    <label>Seleccione un jugador:</label>
+    <select id="selectjugador"></select>
+    <div id="containerjugador"></div>
+    
+    <!-- SCRIPTS -->
+    <script src="js/jquery-3.7.1.js"></script>
+    <script>
+        $(document).ready(function(){
+            $.getJSON("documents/jugadores.json",function(data){
+                $.each(data.jugadores, function(index,jugador){
+                    var nombre = jugador.nombre;
+                    var option = $("<option>",{"text":nombre},{"value":index});
+                    $("#selectjugador").append(option);
+                })
+            })
+            $("#selectjugador").change(function(){
+                var nombre = $("#selectjugador").val();
+                var index = $("#selectjugador").prop("selectedIndex");
+                $.ajax({
+                    url:"documents/jugadores.json",
+                    type: "GET",
+                    dataType: "json",
+                    success:function(data){
+                        var html = "";
+                        var jugador = data.jugadores[index];
+                        var nombrejugador = jugador.nombre;
+                        var posicion = jugador.posicion;
+                        var imagen = jugador.imagen;
+                        html += "<h1>" + nombrejugador + "</h1>";
+                        html += "<p>Posición: " + posicion + "</p>";
+                        html += "<img src='" + imagen + "'/>"
+                            
+                        
+                        $("#containerjugador").html(html);
+                    }
+                })
+            })
+        })
+    </script> 
+</body>
+</html> 

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web 15</title>
+    <!-- CSS -->
+    <style>
+        table{
+            border: 5px solid black ;
+        }
+        td{
+            font-size: 15px;
+        }
+        #botoninsert{
+            background-color: rgb(198, 229, 151);
+        }
+        #botonupdate{
+            background-color: rgb(240, 214, 99);
+        }
+        #botondelete{
+            background-color: rgb(224, 76, 76);
+        }
+    </style>
+
+</head>
+<body>
+    <!-- Contenido -->
+    <h1>CRUD Doctores XML</h1>
+    <label>Apellido:</label>
+    <input type="text" id="cajaapellido"></br>
+    <label>Especialidad:</label>
+    <input type="text" id="cajaespecialidad"></br>
+    <label>Id Doctor:</label>
+    <input type="text" id="cajaiddoctor"></br>
+    <label>Id Hospital:</label>
+    <input type="text" id="cajaidhospital"></br>
+    <label>Salario:</label>
+    <input type="text" id="cajasalario"></br>
+    <button id="botoninsert">Insertar</button>
+    <button id="botonupdate">Modificar</button>
+    <button id="botondelete">Eliminar</button>
+    <hr>
+    <table id="tabladoctores">
+        <thead>
+            <tr>
+                <th>Apellido</th>
+                <th>Especialidad</th>
+                <th>ID Doctor</th>
+                <th>ID Hospital</th>
+                <th>Salario</th>
+            </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+    
+    <!-- SCRIPTS -->
+    <script src="js/jquery-3.7.1.js"></script>
+    <script>
+    let url = "https://apicruddoctoresxml.azurewebsites.net/";
+    $(document).ready(function(){
+        loadDepatamentos();
+        //Funcion para insert al hacer click en el Boton (Insertar)
+        $("#botoninsert").click(function(){
+            //Recuperamos los datos que hay en las cajas y los guardamos en variables
+            let apellido = $("#cajaapellido").val()
+            let especialidad = $("#cajaespecialidad").val()
+            let iddoctor = $("#cajaiddoctor").val()
+            let idhospital = $("#cajaidhospital").val()
+            let salario = $("#cajasalario").val()
+            //Necesitamos generar un string con la misma estructura 
+            //Que el documento XML para sus registros
+
+            let dataXML = getDepartamentoXML(apellido,especialidad,iddoctor,idhospital,salario);
+
+            let request = "api/Doctores";
+            //Realizamos la peticion con AJAX
+            $.ajax({
+                url: url + request,
+                type: "POST",
+                contentType: "text/xml",
+                data : dataXML,
+                success : function(){
+                    console.log("Insertado");
+                    loadDepatamentos();
+                }
+            })
+        })
+        $("#botonupdate").click(function(){
+            //Recuperamos los datos que hay en las cajas y los guardamos en variables
+            let apellido = $("#cajaapellido").val()
+            let especialidad = $("#cajaespecialidad").val()
+            let iddoctor = $("#cajaiddoctor").val()
+            let idhospital = $("#cajaidhospital").val()
+            let salario = $("#cajasalario").val()
+
+            let dataXML = getDepartamentoXML(apellido,especialidad,iddoctor,idhospital,salario);
+            let request = "api/Doctores";
+            $.ajax({
+                url: url + request,
+                type: "PUT",
+                contentType: "text/xml",
+                data : dataXML,
+                success : function(){
+                    console.log("Modificado");
+                    loadDepatamentos();
+                }
+            })
+        })
+        $("#botondelete").click(function(){
+            let id = $("#cajaiddoctor").val();
+            let request = "api/Doctores/"+id ;
+
+            $.ajax({
+                url: url + request,
+                type: "DELETE",
+                success : function(){
+                    console.log("Eliminado");
+                    loadDepatamentos();
+                }
+            })
+        })
+    })
+
+    //Funcion para generar el xml y guardarlo en la variable (Evitar repetirse)
+    function getDepartamentoXML (apellido,especialidad,iddoctor,idhospital,salario){
+        //Copiamos el codigo de generacion del objeto XML
+        let dataXML = "<Doctor>";
+            dataXML += "<Apellido>" + apellido + "</Apellido>";
+            dataXML += "<Especialidad>" + especialidad + "</Especialidad>";
+            dataXML += "<IdDoctor>" + iddoctor + "</IdDoctor>";
+            dataXML += "<IdHospital>" + idhospital + "</IdHospital>";
+            dataXML += "<Salario>" + salario + "</Salario>";
+            dataXML += "</Doctor>";
+        return dataXML;
+    }
+    //Funcion para cargar los departamentos cada vez que hagamos una acción
+    function loadDepatamentos(){
+        var request = "api/Doctores";
+        $.get(url + request, function(data){
+            console.log("Leyendo servicio...")
+            var html = "";
+            $(data).find("Doctor").each(function(){
+                var apellido = $(this).find("Apellido").text();
+                var especialidad = $(this).find("Especialidad").text();
+                var iddoctor = $(this).find("IdDoctor").text();
+                var idhospital = $(this).find("IdHospital").text();
+                var salario = $(this).find("Salario").text();
+                html += "<tr>";
+                html += "<td>"+ apellido + "</td>";
+                html += "<td>"+ especialidad + "</td>";
+                html += "<td>"+ iddoctor + "</td>";
+                html += "<td>"+ idhospital + "</td>";
+                html += "<td>"+ salario + "</td>";
+                html += "</tr>";
+            })
+            $("#tabladoctores tbody").html(html);
+        })
+    }
+    </script> 
+</body>
+</html> 

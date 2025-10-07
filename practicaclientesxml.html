@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web 15</title>
+    <!-- CSS -->
+    <style>
+        img{
+            height: 150px;
+            width: 200px;
+        }
+        p{
+            font-size: 15px;
+        }
+    </style>
+
+</head>
+<body>
+    <!-- Contenido -->
+    <h1> Servicio XML Clientes</label>
+    <h2>Seleccione un cliente</label>
+    <select  id="selectcliente" >
+        <option></option>
+    </select>
+    <div id="contenedor"></div>
+    
+    <!-- SCRIPTS -->
+    <script src="js/jquery-3.7.1.js"></script>
+    <script>
+    $(document).ready(function(){
+        //Leemos el servicio y cargamos todos los clientes
+        //El servicio lo voy a leer al incio y cuando selecciono 1
+        let url = "https://apiclientesxml.azurewebsites.net/";
+        let request = "api/Clientes/getClientesXML";
+        //Creo el get para acceder a la url y sacar los datos
+        $.get(url + request , function(data){
+            console.log("Leyendo...")
+            $(data).find("CLIENTE").each(function(){
+                //Guardar cada cliente y su informacion con su atributo al select
+                var id = $(this).attr("IDCLIENTE");
+                var nombre = $(this).find("NOMBRE").text();
+                
+                var option = $("<option>");
+                option.val(id)
+                option.text(nombre);
+                $("#selectcliente").append(option);
+            })
+        })
+
+        $("#selectcliente").change(function(){
+            var id = $(this).val() //Saco el id del option de cada cliente
+            var html = "";
+            $.get(url + request , function(data){
+                console.log("Leyendo...")
+                //Creo el filtro para acceder al cliente que han seleccionado en el select
+                var filtro = "CLIENTE[IDCLIENTE=" + id + "]";
+                //Y uso ese filtro para acceder a los datos del cliente
+                var nodo = $(data).find(filtro).first();
+                var nombre = nodo.find("NOMBRE").text();
+                var direccion = nodo.find("DIRECCION").text();
+                var email = nodo.find("EMAIL").text();
+                var cp = nodo.find("CODIGOPOSTAL").text();
+                var web = nodo.find("PAGINAWEB").text();
+                var img = nodo.find("IMAGENCLIENTE").text();
+
+                //Con los datos guardados en cada variabel preparo el html
+                html += "<p>"+ nombre +"</p>";
+                html += "<p>"+ direccion +"</p>";
+                html += "<p>"+ email +"</p>";
+                html += "<p>"+ cp +"</p>";
+                html += "<p>"+ web +"</p>";
+                html += "<img src='" + img + "'</img>";
+                //Saco al contenedor el html creado con los datos
+                $("#contenedor").html(html);
+
+            })
+
+        })
+
+    })
+    </script> 
+</body>
+</html> 

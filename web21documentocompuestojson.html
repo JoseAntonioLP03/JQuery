@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web 21</title>
+    <!-- CSS -->
+    <style>
+        
+    </style>
+
+</head>
+<body>
+    <!-- Contenido -->
+    <h1>Documento objetos JSON</h1>
+    <button id="botonload">Cargar documentos</button>
+    <ul id="clientes"></ul>
+    
+    <!-- SCRIPTS -->
+    <script src="js/jquery-3.7.1.js"></script>
+    <script>
+        $(document).ready(function(){
+            $("#botonload").click(function(){
+                $.ajax({
+                    url : "documents/clientes.json",
+                    method : "GET",
+                    dataType : "json",
+                    success: function(data){
+                        console.log("Leyendo...");
+                        var html = "";
+                        $.each(data.clientes, function(index,object){
+                            html += "<li>Index: " + index + ", Objeto: " + object.nombre + "</li>"
+                        })
+                        $("#clientes").html(html);
+                    }
+                })
+            })
+        })
+    </script> 
+</body>
+</html> 

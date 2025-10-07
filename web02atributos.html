@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web 02</title>
+    <!-- CSS -->
+    <style>
+        img{
+            width: 450px;
+            height: 400px;
+        }
+    </style>
+
+</head>
+<body>
+    <!-- Creaccion de h1 e imagenes -->
+    <h1>Imagenes de Madrid</h1>
+    <img id="imagen1"src="imagenes/Imagen1.jpg">
+    <img id="imagen2" src="imagenes/Imagen1.jpg">
+
+    <!-- SCRIPTS -->
+    <script src="js/jquery-3.7.1.js"></script>
+    <script>
+        $(document).ready(function(){
+            $("#imagen1").mouseover(function() {
+                var actual = $(this).attr("src");
+                console.log("Imagen over: " + actual);
+                $(this).attr("src","imagenes/Imagen2.jpg");
+            })
+            $("#imagen1").mouseout(function() {
+                var actual = $(this).attr("src");
+                console.log("Imagen over: " + actual);
+                $(this).attr("src","imagenes/Imagen1.jpg");
+            })
+            $("#imagen2").mouseover(function(){
+                var actual = $(this).attr("src");
+                console.log("Imagen over: " + actual);
+                $(this).attr("src","imagenes/Imagen3.jpg");
+            })
+            $("#imagen2").mouseout(function(){
+                var actual = $(this).attr("src");
+                console.log("Imagen over: " + actual);
+                $(this).attr("src","imagenes/Imagen1.jpg");
+            })
+        })
+    </script> 
+</body>
+</html>

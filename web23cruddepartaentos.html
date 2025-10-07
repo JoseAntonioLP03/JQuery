@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web 23</title>
+    <!-- CSS -->
+    <style>
+        #botoninsert{
+            background-color: rgb(198, 229, 151);
+        }
+        #botonupdate{
+            background-color: rgb(240, 214, 99);
+        }
+        #botondelete{
+            background-color: rgb(224, 76, 76);
+        }
+    </style>
+
+</head>
+<body>
+    <!-- Contenido -->
+    <h1>Crud departamentos JSON</h1>
+    <label>Id Departamento</label>
+    <input type="text" id="cajaid"><br/>
+    <label>Nombre</label>
+    <input type="text" id="cajanombre"><br/>
+    <label>Localidad</label>
+    <input type="text" id="cajalocalidad"><br/>
+    <button id="botoninsert">Insertar</button>
+    <button id="botonupdate">Modificar</button>
+    <button id="botondelete">Borrar</button>
+    <hr>
+
+    <table id="tabladepartamentos" border="1">
+        <thead>
+            <tr>
+                <th>Id Departamento</th>
+                <th>Nombre</th>
+                <th>Localidad</th>
+            </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+    
+    <!-- SCRIPTS -->
+    <script src="js/jquery-3.7.1.js"></script>
+    <script>
+        let url = "https://apicruddepartamentospgs.azurewebsites.net/";
+        $(document).ready(function(){
+            loadDepartamentos();
+            // Al pulsar el boton INSERTAR
+            $("#botoninsert").click(function(){
+                var numero = parseInt($("#cajaid").val());
+                var nombre = $("#cajanombre").val();
+                var localidad = $("#cajalocalidad").val();
+                //Necesitamos crear un nuevo objeto js con las mismas propiedades dinamicas del JSON
+                var departamento = new Object();
+                departamento.numero = numero;
+                departamento.nombre = nombre;
+                departamento.localidad = localidad;
+                //Convertimos el objeto js a JSON
+                var dataJSON = JSON.stringify(departamento);
+                console.log(dataJSON);
+                var request = "webresources/departamentos";
+                $.ajax({
+                    url: url + request,
+                    type: "POST",
+                    contentType : "application/json",
+                    data: dataJSON,
+                    success: function(){
+                        console.log("Insertado");
+                        loadDepartamentos();
+                    }
+                })
+            })
+        })
+            //Al pulsar el boton MODIFICAR
+            $("#botonupdate").click(function(){
+                var id = parseInt($("#cajaid").val());
+                var nombre = $("#cajanombre").val();
+                var localidad = $("#cajalocalidad").val();
+                var departamento = new Object();
+                departamento.numero = id;
+                departamento.nombre = nombre;
+                departamento.localidad = localidad;
+                var dataJSON = JSON.stringify(departamento);
+                console.log(dataJSON);
+                var request = "webresources/departamentos";
+                $.ajax({
+                    url: url + request,
+                    type: "PUT",
+                    contentType: "application/json",
+                    data: dataJSON,
+                    success : function(){
+                        console.log("Updated");
+                        loadDepartamentos();
+                    }
+                })
+            })
+            //Al pulsar el boton BORRAR
+            $("#botondelete").click(function(){
+                var id = $("#cajaid").val();
+                var request = "webresources/departamentos"+id;
+                $.ajax({
+                    url: url + request,
+                    type: "DELETE",
+                    success: function(){
+                        console.log("Eliminado");
+                        loadDepartamentos();
+                    }
+                })
+            })
+        // Función para cargar los departamentos
+        function loadDepartamentos(){
+            let request = "webresources/departamentos";
+            $.getJSON( url + request, function(data){
+                console.log("Leyendo...")
+                var html = "";
+                $.each(data, function(index,departamento){
+                    html += "<tr>"
+                    html += "<td>" + departamento.numero + "</td>"
+                    html += "<td>" + departamento.nombre + "</td>"
+                    html += "<td>" + departamento.localidad + "</td>"
+                    html += "</tr>"
+                })
+                $("#tabladepartamentos tbody").html(html);
+            })
+        }
+    </script> 
+</body>
+</html> 

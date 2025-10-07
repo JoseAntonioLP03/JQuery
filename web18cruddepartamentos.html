@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web 15</title>
+    <!-- CSS -->
+    <style>
+        table{
+            border: 5px solid black ;
+        }
+        td{
+            font-size: 15px;
+        }
+    </style>
+
+</head>
+<body>
+    <!-- Contenido -->
+    <h1>CRUD Departamentos XML</h1>
+    <label>Id Departamento:</label>
+    <input type="text" id="cajaid"></br>
+    <label>Nombre:</label>
+    <input type="text" id="cajanombre"></br>
+    <label>Localidad:</label>
+    <input type="text" id="cajalocalidad"></br>
+    <button id="botoninsert">Insertar</button>
+    <button id="botonupdate">Modificar</button>
+    <button id="botondelete">Eliminar</button>
+    <hr>
+    <table id="tabladepartamentos">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Nombre</th>
+                <th>Localidad</th>
+            </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+    
+    <!-- SCRIPTS -->
+    <script src="js/jquery-3.7.1.js"></script>
+    <script>
+    let url = "https://apicruddepartamentosxml.azurewebsites.net/";
+    $(document).ready(function(){
+        loadDepatamentos();
+        //Funcion para insert al hacer click en el Boton (Insertar)
+        $("#botoninsert").click(function(){
+            //Recuperamos los datos que hay en las cajas y los guardamos en variables
+            let id = $("#cajaid").val()
+            let nombre = $("#cajanombre").val()
+            let localidad = $("#cajalocalidad").val()
+            //Necesitamos generar un string con la misma estructura 
+            //Que el documento XML para sus registros
+            let dataXML = "<Departamento>";
+            dataXML += "<IdDepartamento>" + id + "</IdDepartamento>";
+            dataXML += "<Nombre>" + nombre + "</Nombre>";
+            dataXML += "<Localidad>" + localidad + "</Localidad>";
+            dataXML += "</Departamento>";
+
+            let request = "api/departamentos";
+            //Realizamos la peticion con AJAX
+            $.ajax({
+                url: url + request,
+                type: "POST",
+                contentType: "text/xml",
+                data : dataXML,
+                success : function(){
+                    console.log("Insertado");
+                    loadDepatamentos();
+                }
+            })
+        })
+        $("#botonupdate").click(function(){
+            //Recuperamos los datos que hay en las cajas y los guardamos en variables
+            let id = $("#cajaid").val();
+            let nombre = $("#cajanombre").val();
+            let localidad = $("#cajalocalidad").val();
+
+            let dataXML = getDepartamentoXML(id,nombre,localidad);
+            let request = "api/departamentos";
+            $.ajax({
+                url: url + request,
+                type: "PUT",
+                contentType: "text/xml",
+                data : dataXML,
+                success : function(){
+                    console.log("Modificado");
+                    loadDepatamentos();
+                }
+            })
+        })
+        $("#botondelete").click(function(){
+            let id = $("#cajaid").val();
+            let request = "api/departamentos/"+id ;
+
+            $.ajax({
+                url: url + request,
+                type: "DELETE",
+                success : function(){
+                    console.log("Eliminado");
+                    loadDepatamentos();
+                }
+            })
+        })
+    })
+    function getDepartamentoXML (id,nombre,localidad){
+        //Copiamos el codigo de generacion del objeto XML
+        let dataXML = "<Departamento>";
+        dataXML += "<IdDepartamento>" + id + "</IdDepartamento>";
+        dataXML += "<Nombre>" + nombre + "</Nombre>";
+        dataXML += "<Localidad>" + localidad + "</Localidad>";
+        dataXML += "</Departamento>";
+        return dataXML;
+    }
+
+    function loadDepatamentos(){
+        var request = "api/departamentos";
+        $.get(url + request, function(data){
+            console.log("Leyendo servicio...")
+            var html = "";
+            $(data).find("Departamento").each(function(){
+                var id = $(this).find("IdDepartamento").text();
+                var nombre = $(this).find("Nombre").text();
+                var localidad = $(this).find("Localidad").text();
+                html += "<tr>";
+                html += "<td>"+ id + "</td>";
+                html += "<td>"+ nombre + "</td>";
+                html += "<td>"+ localidad + "</td>";
+                html += "</tr>";
+            })
+            $("#tabladepartamentos tbody").html(html);
+        })
+    }
+    </script> 
+</body>
+</html> 

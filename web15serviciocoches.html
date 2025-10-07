@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web 15</title>
+    <!-- CSS -->
+    <style>
+        img{
+            height: 300px;
+            width: 500px;
+        }
+    </style>
+
+</head>
+<body>
+    <!-- Contenido -->
+    <h1> Servicio XML Coches</label>
+    <h2>Seleccione un coche</label>
+    <select  id="selectcoche" >
+        
+    </select>
+    <div id="contenedor"></div>
+    
+    <!-- SCRIPTS -->
+    <script src="js/jquery-3.7.1.js"></script>
+    <script>
+    $(document).ready(function(){
+        //Leemos el servicio y cargamos todos los coches
+        //El servicio lo voy a leer al incio y cuando selecciono 1
+        let url = "https://apiclientesxml.azurewebsites.net/";
+        let request = "api/clientes/getcochesxml";
+        //LA URL
+        $.get(url + request , function(data){
+            console.log("Leyendo...")
+            $(data).find("coche").each(function() {
+                //Guardo los datos de cada coche en variables
+                var id = $(this).attr("idcoche");
+                var marca = $(this).find("marca").text();
+                var modelo = $(this).find("modelo").text();
+
+                var option = $("<option>");
+                option.val(id)
+                option.text(marca + " " + modelo);
+                $("#selectcoche").append(option);
+            })
+        })
+        //Cuando el select cambie de opcion que se ejecute la función
+        $("#selectcoche").change(function() {
+            var id = $(this).val() //El ID del option
+            $.get(url + request , function(data){
+            console.log("Leyendo...")
+            var filtro = "coche[idcoche=" + id + "]";
+            var nodo = $(data).find(filtro).first();
+            var imagen = nodo.find("imagen").text();
+
+            $("#contenedor").html("<img src='" + imagen + "'</img>")
+        })
+        })
+        
+    })
+    </script> 
+</body>
+</html> 

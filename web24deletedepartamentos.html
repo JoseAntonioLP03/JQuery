@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web 24</title>
+    <!-- CSS -->
+    <style>
+        #botoninsert{
+            background-color: rgb(198, 229, 151);
+        }
+        #botonupdate{
+            background-color: rgb(240, 214, 99);
+        }
+        #botondelete{
+            background-color: rgb(224, 76, 76);
+        }
+    </style>
+
+</head>
+<body>
+    <!-- Contenido -->
+    <h1>Crud departamentos JSON</h1>
+    <ul id="listadepartamentos"></ul>
+    
+    <!-- SCRIPTS -->
+    <script src="js/jquery-3.7.1.js"></script>
+    <script>
+        let url = "https://apicruddepartamentospgs.azurewebsites.net/";
+        $(document).ready(function(){
+            loadDepartamentos();
+            $("#botonborrar").click(function(){
+                
+            })
+        })
+        // Función para cargar los departamentos
+        function loadDepartamentos(){
+            let request = "webresources/departamentos";
+            $.getJSON( url + request, function(data){
+                console.log("Leyendo...")
+                var html = "";
+                $.each(data, function(index,departamento){
+                    html += "<li>" + departamento.nombre +"</li>"
+                    html += "<button id=botonborrar value="+ departamento.numero + "> Eliminar </button>"
+                })
+                $("#listadepartamentos").html(html);
+            })
+        }
+    </script> 
+</body>
+</html> 

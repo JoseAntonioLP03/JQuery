@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web 15</title>
+    <!-- CSS -->
+    <style>
+        img{
+            height: 100px;
+            width: 100px;
+        }
+    </style>
+
+</head>
+<body>
+    <!-- Contenido -->
+    <h1>XML Clientes</h1>
+    <h2>Seleccione un cliente</h2>
+    <div id="botones"></div>
+    <hr>
+    <div id="contenedor"></div>
+    
+    <!-- SCRIPTS -->
+    <script src="js/jquery-3.7.1.js"></script>
+    <script>
+    $(document).ready(function(){
+        //Leemos el servicio y cargamos todos los clientes
+        //El servicio lo voy a leer al incio y cuando selecciono 1
+        let url = "https://apiclientesxml.azurewebsites.net/";
+        let request = "api/Clientes/";
+        
+        //Creo el get para acceder a la url y sacar los datos
+        $.get(url + request , function(data){
+            console.log("Leyendo...")
+            $(data).find("Cliente").each(function(){
+                //Guardar cada cliente y su informacion con su atributo al boton
+                var id = $(this).find("IdCliente").text();
+                var nombre = $(this).find("Nombre").text();
+                
+                var boton = $("<button>");
+                boton.text(id + " - " + nombre);
+                boton.val(id);
+                $("#botones").append(boton);
+                
+                $("button").click(function() {
+                    var id = $(this).val() //Saco el id del boton de cada cliente
+                    var html = "";
+                    $.get(url + request + id , function(data){
+                        var nombre = $(data).find("Nombre").text();
+                        var email = $(data).find("Email").text();
+                        var web = $(data).find("PaginaWeb").text();
+                        var img = $(data).find("Imagen").text();
+    
+                        //Con los datos guardados en cada variable preparo el html
+                        html += "<p>"+ nombre +"</p>";
+                        html += "<p>"+ email +"</p>";
+                        html += "<p>"+ web +"</p>";
+                        html += "<img src='" + img + "'</img>";
+                        //Saco al contenedor el html creado con los datos
+                        $("#contenedor").html(html);
+                    })
+                })
+            })
+        })
+    })
+    </script> 
+</body>
+</html> 

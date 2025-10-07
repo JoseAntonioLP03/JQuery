@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web 01</title>
+    <style>
+        .rojo{
+            color: red;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <!-- COMENTARIOS EN IDE DE MICROSOFT
+        COMENTAR:
+            CONTROL + K + C
+        DESCOMENTAR:
+            CONTROL + K + U 
+    -->
+    
+    <h1 class="rojo">Selectores de JQuery</h1>
+    <h2>Esto es una prueba</h2>
+    <button class="rojo" id="boton1">Boton 1</button>
+    <button id="boton2">Boton 2</button>
+    <p>Parrafo 1</p>
+    <p>Parrafo 2</p>
+    <p>Parrafo 3</p>
+
+    <script src="js/jquery-3.7.1.js"></script>
+    <script>
+        //Aqui el código JQUERY
+        //La primera linea siempre debe ser la siguiente
+
+        $(document).ready(function(){
+            //Aqui dentro las peticiones
+            $("h2").hide();
+            $("#boton1").hide();
+            //Podemos asociar acciones a os objetos (CUANDO)
+            $("p").click(function(){
+                //Imprescindible en desarrollo front
+                //Mensajes por consola
+                console.log("Mensaje por Consola al pulsar a un p")
+                $("#boton1").show();
+                //Existe una palabra clave que indica que
+                //Accedemos al objeto que ha realizado la llamada: this
+                $(this).hide();
+            })
+            $(".rojo").click(function(){
+                //Al hacer click en cualquier elemento con el class .rojo se ocultara
+                $(this).hide();
+            })
+        })
+    </script>
+</body>
+</html>

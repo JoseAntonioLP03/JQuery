@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web 06</title>
+    <!-- CSS -->
+    <style>
+        img{
+            width: 150px;
+            height: 120px;
+        }
+    </style>
+
+</head>
+<body>
+    <!-- Contenido -->
+    <h1>Generar imágenes</h1>
+    <input type="range" id="rango" max="20" min="1" value="1">
+    <span id="valorrango"></span>
+    <div id="contenedor"></div>
+    <!-- SCRIPTS -->
+    <script src="js/jquery-3.7.1.js"></script>
+    <script>
+        $(document).ready(function(){
+            $("#rango").change(function(){
+                var numeroImagenes = parseInt($("#rango").val())
+                $("#valorrango").text(numeroImagenes);
+                //Cada vez que movamos limpiamos el contenedor
+                $("#contenedor").html("");
+                for (var i = 1; i <= numeroImagenes; i++){
+                    var imagen = $("<img>");
+                    imagen.attr("src","imagenes/Imagen1.jpg");
+                    $("#contenedor").append(imagen);
+                    imagen.mouseover(function(){
+                        $(this).attr("src","imagenes/Imagen2.jpg")
+                    })
+                    imagen.mouseout(function(){
+                        $(this).attr("src","imagenes/Imagen1.jpg")
+                    })
+                }
+            })
+        })
+    </script> 
+</body>
+</html>

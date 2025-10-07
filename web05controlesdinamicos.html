@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web 05</title>
+    <!-- CSS -->
+    <style>
+        
+    </style>
+
+</head>
+<body>
+    <!-- Contenido -->
+    <h1>Controles Dinámicos</h1>
+    <label>Introduzca un texto</label>
+    <input type="text" id="caja"/>
+    <button id="botongenerar">Generar control</button>
+    <hr>
+    <div id="contenedor"></div>
+
+    <!-- SCRIPTS -->
+    <script src="js/jquery-3.7.1.js"></script>
+    <script>
+        $(document).ready(function(){
+            $("#botongenerar").click(function(){
+                var texto = $("#caja").val();
+                //Creamos un p con un evento /(LISTENER)
+                //Objeto creado y posteriormente , incluimos sus atributos
+                    // var parrafo = $("<p>");
+                        // parrafo.text(texto);
+                        // parrafo.css("color","blue");
+                //Crear el objeto e inicializar sus atributos
+                var parrafo = $("<p>",{"text": texto, "style": "color:blue"})
+                $("#contenedor").append(parrafo);
+                //Podemos incluir eventos al objeto
+                parrafo.click(function(){
+                    //Codigo al pulsar sobre el objeto
+                    $(this).css("color","fuchsia");
+                    $(this).text("Pulsadoo!");
+
+                })
+            })
+        })
+    </script> 
+</body>
+</html>
